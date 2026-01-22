@@ -1,6 +1,10 @@
 package Jogo;
 
+import java.util.Random;
+
 public abstract class Entidade {
+
+    Random random = new Random();
 
     protected String nome;
     protected int vida;
@@ -16,16 +20,19 @@ public abstract class Entidade {
 
     public int receberDano(int dano) {
         vida -= dano;
-        if (vida < 0) {
-            System.out.println("Essa entidade morreu!!!");
-        }
         return vida;
     }
 
     public void atacar(Entidade alvo) {
-        alvo.receberDano(forca);
+        int danoFinal = forca;
 
-        System.out.println(nome + " atacou " + alvo.nome + " causando " + forca + " de dano");
+        if (random.nextInt(100) < 20) {
+            danoFinal *= 2;
+            System.out.println("CRITOU");
+        }
+        alvo.receberDano(danoFinal);
+
+        System.out.println(nome + " atacou " + alvo.nome + " causando " + danoFinal + " de dano");
         System.out.println("Sobrou " + alvo.getVida() + " do seu alvo!");
     }
 
